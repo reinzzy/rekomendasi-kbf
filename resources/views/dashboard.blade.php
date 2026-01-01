@@ -4,7 +4,7 @@
 
 @section('content')
     @include('sections.hero')
-    @include('sections.about')
     @include('sections.features')
-    @include('sections.contact')
+    @include('sections.about')
+    @include('sections.workflow')
 @endsection

@@ -1,36 +1,35 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gray-100">
+@extends('admin.layout')
+@section('title', 'Dashboard')
+@section('page_title', 'Ringkasan Sistem')
 
-    <div class="min-h-screen flex items-center justify-center">
-        <div class="bg-white p-8 rounded shadow w-full max-w-md text-center">
-            <h1 class="text-2xl font-bold mb-4">Admin Dashboard</h1>
+@section('content')
+<div class="alert alert-primary border-0 shadow-sm p-4 mb-4">
+    <h4 class="alert-heading">Selamat Datang, {{ auth()->user()->name }}!</h4>
+    <p class="mb-0">Panel ini digunakan untuk mengelola data sistem rekomendasi penginapan KBF.</p>
+</div>
 
-            <p class="mb-6">
-                Selamat datang, <strong>{{ auth()->user()->name }}</strong>
-            </p>
-
-            <p class="text-sm text-gray-600 mb-6">
-                Role: Admin
-            </p>
-
-            <!-- LOGOUT -->
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button
-                    type="submit"
-                    class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
-                >
-                    Logout
-                </button>
-            </form>
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 border-0 shadow-sm border-start border-primary border-5">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted">Total Penginapan</h6>
+                    <h2 class="fw-bold">{{ $totalPenginapan }}</h2>
+                </div>
+                <i class="bi bi-building fs-1 text-primary opacity-25"></i>
+            </div>
         </div>
     </div>
-
-</body>
-</html>
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 border-0 shadow-sm border-start border-success border-5">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted">Total User Aktif</h6>
+                    <h2 class="fw-bold">{{ $totalUser }}</h2>
+                </div>
+                <i class="bi bi-people fs-1 text-success opacity-25"></i>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

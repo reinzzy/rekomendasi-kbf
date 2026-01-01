@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('kriteria', function (Blueprint $table) {
             $table->id();
             $table->string('nama_kriteria', 100);
+            $table->enum('tipe', ['benefit', 'cost'])->default('benefit');
             $table->float('bobot');
             $table->timestamps();
         });

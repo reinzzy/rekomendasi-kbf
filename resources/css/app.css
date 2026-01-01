@@ -1,3 +1,163 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    html {
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+    }
+    body {
+        -ms-overflow-style: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        @apply antialiased;
+    }
+    ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+    /* --- HERO TYPOGRAPHY --- */
+    .hero-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+    }
+    .hero-italic {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        color: white;
+    }
+
+    /* --- DYNAMIC NAVBAR --- */
+    .custom-navbar {
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+    }
+    .navbar-scrolled {
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.6rem !important;
+        background-color: rgba(13, 110, 253, 0.98) !important;
+        backdrop-filter: blur(10px);
+    }
+
+    /* --- UNIFIED CARD STYLING (The Fixed Version) --- */
+    .pro-card, .step-card {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    /* Target Icon Box inside Card */
+    .pro-icon-box, .step-icon-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        color: #0d6efd;
+        border: 1px solid rgba(0,0,0,0.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        margin-left: auto;
+        margin-right: auto;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Sizes */
+    .pro-icon-box { width: 90px; height: 90px; border-radius: 20px; font-size: 2.5rem; }
+    .step-icon-box { width: 110px; height: 110px; border-radius: 30px; font-size: 2.8rem; }
+
+    /* Hover Effect: Blue Background & White Icon */
+    .pro-card:hover .pro-icon-box,
+    .step-card:hover .step-icon-box {
+        background-color: #0d6efd !important;
+        color: white !important;
+        transform: translateY(-12px) rotate(5deg);
+        box-shadow: 0 15px 35px rgba(13, 110, 253, 0.25) !important;
+    }
+
+    /* Step Number Badge */
+    .step-number {
+        width: 38px;
+        height: 38px;
+        background-color: #0d6efd;
+        color: white;
+        border: 4px solid white;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        position: absolute;
+        top: -15px;
+        left: 58%;
+        z-index: 10;
+        transition: all 0.3s ease;
+    }
+    .step-card:hover .step-number {
+        background-color: #212529;
+        transform: scale(1.1);
+    }
+
+    /* --- DECORATION & ANIMATION --- */
+    .pro-card::after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 3px;
+        background-color: #0d6efd;
+        margin: 20px auto 0;
+        transition: width 0.4s ease;
+        border-radius: 2px;
+    }
+    .pro-card:hover::after { width: 40px; }
+
+    .ken-burns { animation: zoomAction 25s infinite alternate ease-in-out; }
+    @keyframes zoomAction {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.1); }
+    }
+
+    .btn-white {
+        background-color: white;
+        transition: all 0.3s ease;
+    }
+
+    .btn-white:hover {
+        background-color: #f8f9fa;
+        transform: translateX(-5px);
+    }
+
+    .border-dashed {
+        border: 2px dashed #dee2e6 !important;
+    }
+
+    /* Memperbaiki Select & Input agar serasi */
+    .form-select, .form-control {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .form-select:focus, .form-control:focus {
+        background-color: white !important;
+        border: 1px solid #0d6efd !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1) !important;
+    }
+
+    /* Button Checkbox Style */
+    .btn-check:checked + .btn-outline-light {
+        background-color: #0d6efd !important;
+        color: white !important;
+    }
+}
+
+/* STYLING REKOMENDASI */
+.border-dashed {
+    border: 2px dashed rgba(13, 110, 253, 0.2);
+}
+
+.form-select, .form-control {
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus, .form-control:focus {
+    box-shadow: none !important;
+    background-color: white !important;
+    border-color: #0d6efd !important;
+}
