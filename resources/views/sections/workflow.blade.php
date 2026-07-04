@@ -1,5 +1,6 @@
 <section id="workflow" class="py-5 bg-white position-relative" data-aos="fade-up">
-    <div class="container py-4"> <div class="text-center mb-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
             <h6 class="text-primary text-uppercase fw-bold mb-3" style="letter-spacing: 3px;">Workflow</h6>
             <h2 class="display-5 fw-bold text-dark">3 Langkah Mudah Dimulai</h2>
             <div class="mx-auto bg-primary mt-3" style="width: 60px; height: 4px; border-radius: 2px;"></div>
@@ -12,7 +13,8 @@
             <div class="col-md-4 text-center position-relative" style="z-index: 1;">
                 <div class="card border-0 bg-transparent pro-card">
                     <div class="card-body p-0">
-                        <div class="step-number">1</div> <div class="pro-icon-box mb-4 mx-auto">
+                        <div class="step-number">1</div>
+                        <div class="pro-icon-box mb-4 mx-auto">
                             <i class="bi bi-sliders2"></i>
                         </div>
                         <h5 class="fw-bold text-dark mb-3 text-uppercase small ls-1">Pilih Kriteria</h5>
@@ -55,15 +57,9 @@
         </div>
 
         <div class="text-center mt-5 pt-4">
-            @auth
-                <a href="{{ route('rekomendasi.index') }}" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg hover-scale">
-                    Mulai Cari Penginapan <i class="bi bi-rocket-takeoff ms-2"></i>
-                </a>
-            @else
-                <button type="button" onclick="alertLogin()" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg hover-scale">
-                    Mulai Cari Penginapan <i class="bi bi-rocket-takeoff ms-2"></i>
-                </button>
-            @endauth
+            <a href="{{ route('rekomendasi.index') }}" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg hover-scale">
+                Mulai Cari Penginapan <i class="bi bi-rocket-takeoff ms-2"></i>
+            </a>
         </div>
     </div>
 </section>

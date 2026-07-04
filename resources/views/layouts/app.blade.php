@@ -52,9 +52,10 @@
     <script>
         // Inisialisasi AOS
         AOS.init({
-            duration: 1000,
-            once: false,
-            mirror: true
+            duration: 800,
+            once: true,
+            mirror: true,
+            offset: 100
         });
     </script>
 

@@ -1,0 +1,155 @@
+=== FOLDER APP === 
+Folder PATH listing for volume DATA
+Volume serial number is 0000020C F2B4:6FD9
+D:\FOLDER KULIAH\SKRIPSI\REKOMENDASI-KBF\APP
++---Http
+|   +---Controllers
+|   |   |   AdminController.php
+|   |   |   Controller.php
+|   |   |   ProfileController.php
+|   |   |   RekomendasiController.php
+|   |   |   UserController.php
+|   |   |   
+|   |   \---Auth
+|   |           AuthenticatedSessionController.php
+|   |           ConfirmablePasswordController.php
+|   |           EmailVerificationNotificationController.php
+|   |           EmailVerificationPromptController.php
+|   |           NewPasswordController.php
+|   |           PasswordController.php
+|   |           PasswordResetLinkController.php
+|   |           RegisteredUserController.php
+|   |           VerifyEmailController.php
+|   |           
+|   \---Requests
+|       |   ProfileUpdateRequest.php
+|       |   
+|       \---Auth
+|               LoginRequest.php
+|               
++---Models
+|       Kriteria.php
+|       Penginapan.php
+|       Preferensi.php
+|       Rekomendasi.php
+|       User.php
+|       
++---Providers
+|   |   AppServiceProvider.php
+|   |   
+|   \---Filament
+\---View
+    \---Components
+            AppLayout.php
+            GuestLayout.php
+            
+=== FOLDER DATABASE === 
+Folder PATH listing for volume DATA
+Volume serial number is 000001E9 F2B4:6FD9
+D:\FOLDER KULIAH\SKRIPSI\REKOMENDASI-KBF\DATABASE
+|   .gitignore
+|   database.sqlite
+|   
++---factories
+|       UserFactory.php
+|       
++---migrations
+|       0001_01_01_000000_create_users_table.php
+|       0001_01_01_000001_create_cache_table.php
+|       0001_01_01_000002_create_jobs_table.php
+|       2025_12_21_113113_create_hotels_table.php
+|       2025_12_21_113123_create_rules_table.php
+|       2025_12_21_113128_create_preferences_table.php
+|       2025_12_28_010354_create_penginapan_table.php
+|       2025_12_28_010419_create_kriteria_table.php
+|       2025_12_28_010438_create_preferensi_table.php
+|       2025_12_28_010506_create_rekomendasi_table.php
+|       2025_12_28_124415_create_permission_tables.php
+|       
+\---seeders
+        AdminSeeder.php
+        DatabaseSeeder.php
+        RoleSeeder.php
+        
+=== FOLDER ROUTES === 
+Folder PATH listing for volume DATA
+Volume serial number is 00000205 F2B4:6FD9
+D:\FOLDER KULIAH\SKRIPSI\REKOMENDASI-KBF\ROUTES
+    auth.php
+    console.php
+    web.php
+    
+No subfolders exist 
+
+=== FOLDER RESOURCES === 
+Folder PATH listing for volume DATA
+Volume serial number is 000001E6 F2B4:6FD9
+D:\FOLDER KULIAH\SKRIPSI\REKOMENDASI-KBF\RESOURCES
++---css
+|       app.css
+|       
++---js
+|       app.js
+|       bootstrap.js
+|       
+\---views
+    |   dashboard.blade.php
+    |   welcome.blade.php
+    |   
+    +---admin
+    |       dashboard.blade.php
+    |       histori.blade.php
+    |       kriteria.blade.php
+    |       layout.blade.php
+    |       penginapan.blade.php
+    |       
+    +---auth
+    |       confirm-password.blade.php
+    |       forgot-password.blade.php
+    |       login.blade.php
+    |       register.blade.php
+    |       reset-password.blade.php
+    |       verify-email.blade.php
+    |       
+    +---components
+    |       application-logo.blade.php
+    |       auth-session-status.blade.php
+    |       danger-button.blade.php
+    |       dropdown-link.blade.php
+    |       dropdown.blade.php
+    |       input-error.blade.php
+    |       input-label.blade.php
+    |       modal.blade.php
+    |       nav-link.blade.php
+    |       primary-button.blade.php
+    |       responsive-nav-link.blade.php
+    |       secondary-button.blade.php
+    |       text-input.blade.php
+    |       
+    +---layouts
+    |       app.blade.php
+    |       guest.blade.php
+    |       navigation.blade.php
+    |       
+    +---partials
+    |       footer.blade.php
+    |       navbar.blade.php
+    |       
+    +---profile
+    |   |   edit.blade.php
+    |   |   
+    |   \---partials
+    |           delete-user-form.blade.php
+    |           update-password-form.blade.php
+    |           update-profile-information-form.blade.php
+    |           
+    +---rekomendasi
+    |       index.blade.php
+    |       
+    \---sections
+            about.blade.php
+            faq.blade.php
+            features.blade.php
+            hero.blade.php
+            workflow.blade.php
+            

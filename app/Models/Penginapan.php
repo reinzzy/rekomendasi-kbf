@@ -14,6 +14,7 @@ class Penginapan extends Model
     protected $fillable = [
         'nama_penginapan',
         'tipe_kamar',
+        'kategori_kamar',
         'lokasi',
         'harga',
         'fasilitas',

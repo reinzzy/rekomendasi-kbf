@@ -27,19 +27,104 @@
         color: white;
     }
 
-    /* --- DYNAMIC NAVBAR --- */
-    .custom-navbar {
-        transition: all 0.3s ease-in-out;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
-    }
-    .navbar-scrolled {
-        padding-top: 0.6rem !important;
-        padding-bottom: 0.6rem !important;
-        background-color: rgba(13, 110, 253, 0.98) !important;
-        backdrop-filter: blur(10px);
+    /* --- NAVBAR--- */
+    /* 1. Base Navbar Glass */
+    .main-nav-glass {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(15px);
+        background: rgba(15, 15, 15, 0.7) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* --- UNIFIED CARD STYLING (The Fixed Version) --- */
+    /* 2. Style saat di-scroll (Gunakan JS untuk trigger class ini) */
+    .nav-scrolled {
+        padding-top: 0.8rem !important;
+        padding-bottom: 0.8rem !important;
+        background: rgba(0, 0, 0, 0.9) !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* 3. Link Navigasi Premium */
+    .nav-link-premium {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    .nav-link-premium:hover, .nav-link-premium.active {
+        color: #ffffff;
+    }
+
+    .nav-link-premium::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: #0d6efd;
+        transition: width 0.3s ease;
+    }
+
+    .nav-link-premium:hover::after, .nav-link-premium.active::after {
+        width: 100%;
+    }
+
+    .navbar-brand {
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Tambahkan bayangan halus agar teks tajam */
+    }
+
+    /* 4. Tombol Login Premium */
+    .btn-login-premium {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        padding: 8px 24px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        backdrop-filter: blur(5px);
+    }
+
+    .btn-login-premium:hover {
+        background: #ffffff;
+        color: #ffffffff !important;
+        box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+    }
+
+    /* 5. Tombol Logout Premium */
+    .btn-logout-premium {
+        background: rgba(220, 53, 69, 0.1);
+        color: #ff4d5a !important;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        padding: 8px 24px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(5px);
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-logout-premium:hover {
+        background: #dc3545;
+        color: #ffffff !important;
+        border-color: #dc3545;
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+    }
+
+    /* --- UNIFIED CARD STYLING  --- */
     .pro-card, .step-card {
         position: relative;
         transition: all 0.3s ease;
@@ -144,6 +229,132 @@
         background-color: #0d6efd !important;
         color: white !important;
     }
+
+    /* FAQ */
+    /* 1. Reset Dasar Item */
+    .custom-faq .accordion-item {
+        border: none !important;
+        margin-bottom: 1rem;
+        background-color: transparent !important;
+    }
+
+    /* 2. Tombol Header Saat Tertutup */
+    .custom-faq .accordion-button.collapsed {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border-radius: 12px !important;
+    }
+
+    /* 3. Tombol Header Saat Terbuka (BIRU - TEKS PUTIH) */
+    .custom-faq .accordion-button:not(.collapsed) {
+        background-color: #0d6efd !important;
+        color: #ffffff !important;
+        box-shadow: none !important;
+        border-radius: 12px 12px 0 0 !important;
+    }
+
+    /* 4. Panah Icon Jadi Putih */
+    .custom-faq .accordion-button:not(.collapsed)::after {
+        filter: brightness(0) invert(1) !important;
+    }
+
+    /* 5. AREA JAWABAN (FORCE COLOR) */
+    /* Kita kunci kontainer collapse agar selalu punya background putih */
+    .custom-faq .accordion-collapse {
+        background-color: #ffffff !important;
+        border-radius: 0 0 12px 12px !important;
+    }
+
+    /* Kunci teks jawaban agar TIDAK PERNAH jadi putih */
+    .custom-faq .faq-answer {
+        color: #4b5563 !important; /* Abu-abu gelap (Gray 600) */
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        font-weight: 400 !important;
+    }
+
+    .custom-faq .accordion-body {
+        padding: 1.5rem !important;
+        background-color: #ffffff !important;
+    }
+
+    /* STYLING ABOUT */
+    .rounded-custom {
+        border-radius: 40px 100px 40px 40px;
+    }
+
+    /* Glassmorphism Effect */
+    .glass-stat {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        min-width: 220px;
+        z-index: 10;
+        transition: all 0.3s ease;
+    }
+
+    .glass-stat:hover {
+        background: rgba(255, 255, 255, 0.95);
+        transform: translateY(-5px);
+    }
+
+    /* Small Icon Box */
+    .icon-box-sm {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    /* Letter Spacing & Custom Utilities */
+    .ls-2 { letter-spacing: 2.5px; }
+
+    .shadow-2xl {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .cursor-pointer { cursor: pointer; }
+
+    .hover-opacity:hover { opacity: 0.8; }
+
+    .transition-all {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Modal Youtube */
+    .modal-backdrop.show {
+        background-color: #000 !important;
+        opacity: 0.95 !important; /* Gelap pekat */
+        backdrop-filter: blur(15px); /* Fokus pada video */
+    }
+
+    /* Animasi Zoom In Modal */
+    .modal.fade .modal-dialog {
+        transform: scale(0.8);
+        transition: transform 0.3s ease-out;
+    }
+    .modal.show .modal-dialog {
+        transform: scale(1);
+    }
+
+    /* Glow Biru Halus di Sekitar Video Container */
+    #videoContainer {
+        box-shadow: 0 0 80px rgba(13, 110, 253, 0.25) !important;
+    }
+
+    /* Styling Tombol Close */
+    .btn-close-white {
+        filter: brightness(0) invert(1);
+        opacity: 0.8;
+        transition: opacity 0.2s;
+    }
+    .btn-close-white:hover {
+        opacity: 1;
+    }
 }
 
 /* STYLING REKOMENDASI */
@@ -160,4 +371,55 @@
     box-shadow: none !important;
     background-color: white !important;
     border-color: #0d6efd !important;
+}
+
+/* ==========================================================================
+   ADMIN PANEL STYLES (Soft UI)
+   ========================================================================== */
+:root {
+    --admin-primary: #0d6efd;
+    --admin-sidebar-width: 280px;
+    --admin-bg: #f8fafc;
+}
+
+/* Sidebar & Layout */
+.admin-sidebar {
+    min-height: 100vh;
+    background: #ffffff;
+    position: fixed;
+    width: var(--admin-sidebar-width);
+    z-index: 1000;
+    border-right: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-main-content {
+    margin-left: var(--admin-sidebar-width);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Sidebar Nav Links */
+.nav-admin-custom .nav-link {
+    color: #718096;
+    margin: 4px 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.nav-admin-custom .nav-link.active {
+    background: var(--admin-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 16px -4px rgba(13, 110, 253, 0.3);
+}
+
+/* Responsive Admin */
+@media (max-width: 992px) {
+    .admin-sidebar { transform: translateX(-100%); }
+    .admin-sidebar.show { transform: translateX(0); }
+    .admin-main-content { margin-left: 0; }
 }

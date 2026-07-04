@@ -1,32 +1,30 @@
-<nav class="navbar fixed-top navbar-dark py-3 custom-navbar shadow-sm"
-     style="backdrop-filter: blur(10px); background: rgba(0,0,0,0.45); border-bottom: 1px solid rgba(255,255,255,0.1);">
-    <div class="container d-flex align-items-center justify-content-between">
-
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-            Rekomendasi Penginapan Solo
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark py-3 custom-navbar main-nav-glass" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand fw-extrabold ls-1" href="{{ url('/') }}">
+            PILIH <span class="hero-italic text-primary">SOLO</span>
         </a>
 
-        <div class="d-flex align-items-center gap-4">
-            @guest
-                <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm px-4 rounded-pill">
-                    Login
-                </a>
-            @endguest
+        <div class="d-flex align-items-center gap-2 gap-md-4">
+
+            <a href="{{ route('rekomendasi.index') }}" class="nav-link-premium {{ Request::is('rekomendasi') ? 'active' : '' }} fw-bold me-md-2">
+                <i class="bi bi-search me-1"></i> Cari Penginapan
+            </a>
 
             @auth
-                <a href="{{ route('dashboard') }}"
-                   class="nav-link text-white fw-medium transition-link">
-                    Dashboard
-                </a>
+                <div class="d-none d-md-flex align-items-center gap-4 me-2">
+                    <a href="{{ route('dashboard') }}" class="nav-link-premium {{ Request::is('dashboard') ? 'active' : '' }}">Dashboard</a>
+                </div>
 
-                <form method="POST" action="{{ route('logout') }}">
+                <div class="vr bg-white opacity-25 d-none d-md-block mx-2" style="height: 20px;"></div>
+
+                <form id="logoutForm" method="POST" action="{{ route('logout') }}" class="m-0">
                     @csrf
-                    <button class="btn btn-danger btn-sm px-3 rounded-pill shadow-sm">
-                        Logout
+                    <button type="button" onclick="confirmLogout(event)" class="btn btn-logout-premium shadow-sm">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
                     </button>
                 </form>
             @endauth
-        </div>
 
+        </div>
     </div>
 </nav>

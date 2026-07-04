@@ -6,28 +6,39 @@ window.Alpine = Alpine;
 Alpine.start();
 
 // Daftarkan secara global ke objek window
+document.addEventListener('DOMContentLoaded', function() {
 
-// Fungsi konfirmasi logout
-window.confirmLogout = function(event) {
-    event.preventDefault();
+// --- LOGIKA ADMIN PANEL ---
+    const adminSidebar = document.getElementById('sidebarAdmin');
+    const mobileToggle = document.getElementById('mobileToggleAdmin');
 
-    Swal.fire({
-        title: 'Apakah Anda yakin?',
-        text: "Anda akan keluar dari halaman ini",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Ya, Logout!',
-        cancelButtonText: 'Batal'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            event.target.closest('form').submit();
-        } else {
-            console.log("Logout dibatalkan");
-        }
-    });
-}
+    if (adminSidebar && mobileToggle) {
+        mobileToggle.addEventListener('click', () => {
+            adminSidebar.classList.toggle('show');
+        });
+    }
+
+    // Fungsi Konfirmasi Logout (Global)
+    window.confirmLogout = function(e) {
+        e.preventDefault();
+        const form = document.getElementById('logoutForm');
+        if(!form) return;
+
+        Swal.fire({
+            title: 'Ingin keluar?',
+            text: "Sesi Anda akan berakhir.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#0d6efd',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, Logout!',
+            cancelButtonText: 'Batal',
+            customClass: { popup: 'rounded-4' }
+        }).then((result) => {
+            if (result.isConfirmed) form.submit();
+        });
+    };
+});
 
 // Fungsi konfirmasi hapus
 window.confirmDelete = function(event) {
@@ -113,3 +124,40 @@ window.alertLogin = function() {
     });
 }
 
+// Modal Video YouTube
+document.addEventListener('DOMContentLoaded', function() {
+    const videoModalEl = document.getElementById('videoModal');
+    const videoIframe = document.getElementById('ytVideo');
+
+    if (videoModalEl && videoIframe) {
+        const modal = new bootstrap.Modal(videoModalEl);
+        const originalSrc = videoIframe.src;
+
+        // 1. Deteksi Klik Luar Video (Klik pada Backdrop)
+        videoModalEl.addEventListener('mousedown', function(e) {
+            if (e.target === videoModalEl) {
+                modal.hide();
+            }
+        });
+
+        // 2. Berhenti Putar Video saat Modal Ditutup
+        videoModalEl.addEventListener('hide.bs.modal', function() {
+            videoIframe.src = "";
+        });
+
+        // 3. Muat Ulang Video & Autoplay saat Modal Dibuka
+        videoModalEl.addEventListener('show.bs.modal', function() {
+            videoIframe.src = originalSrc + "&autoplay=1";
+        });
+    }
+});
+
+// Navbar Dinamis saat Scroll
+window.addEventListener('scroll', function() {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 50) {
+        nav.classList.add('nav-scrolled');
+    } else {
+        nav.classList.remove('nav-scrolled');
+    }
+});
