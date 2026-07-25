@@ -11,6 +11,9 @@
             <button class="btn btn-info text-white btn-sm px-3 shadow-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#modalAturKategori">
                 <i class="bi bi-ui-checks-grid me-1"></i> Atur Kategori
             </button>
+            <a href="{{ route('admin.penginapan.export') }}" class="btn btn-outline-success btn-sm px-3 shadow-sm rounded-pill">
+                <i class="bi bi-download me-1"></i> Export Excel
+            </a>
             <button class="btn btn-success btn-sm px-3 shadow-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#importExcelModal">
                 <i class="bi bi-file-earmark-spreadsheet me-1"></i> Import Excel
             </button>
@@ -56,30 +59,22 @@
                 <tbody id="tableBody">
                     @forelse($penginapans as $p)
                     <tr class="hotel-row" style="transition: all 0.2s ease;"
-                        data-nama="{{ strtolower($p->nama_penginapan) }}"
-                        data-harga="{{ $p->harga }}"
-                        data-rating="{{ $p->rating }}">
+                            data-nama="{{ strtolower($p->nama_penginapan) }}"
+                            data-harga="{{ $p->harga }}"
+                            data-rating="{{ $p->rating }}">
 
                         <td class="ps-4 py-3 fw-bold text-dark">{{ $p->nama_penginapan }}</td>
                         <td class="py-3">
                             <span class="d-block fw-bold text-secondary mb-1">{{ $p->tipe_kamar }}</span>
 
-                            @php
-                                $kategoris = explode(', ', $p->kategori_kamar ?? '');
-                            @endphp
-
                             @if(empty($p->kategori_kamar))
                                 <span class="badge bg-light text-muted border rounded-pill px-2 py-1" style="font-size: 0.7rem;">Belum Diatur</span>
-                            @else
-                                @foreach($kategoris as $kat)
-                                    @if($kat == 'Premium')
-                                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-star-fill me-1"></i> Premium</span>
-                                    @elseif($kat == 'Menengah')
-                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-briefcase-fill me-1"></i> Menengah</span>
-                                    @elseif($kat == 'Ekonomis')
-                                        <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-wallet2 me-1"></i> Ekonomis</span>
-                                    @endif
-                                @endforeach
+                            @elseif($p->kategori_kamar == 'Premium')
+                                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-star-fill me-1"></i> Premium</span>
+                            @elseif($p->kategori_kamar == 'Menengah')
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-briefcase-fill me-1"></i> Menengah</span>
+                            @elseif($p->kategori_kamar == 'Ekonomis')
+                                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill px-2 py-1" style="font-size: 0.7rem;"><i class="bi bi-wallet2 me-1"></i> Ekonomis</span>
                             @endif
                         </td>
                         <td class="py-3 text-muted">{{ $p->lokasi }}</td>
@@ -198,13 +193,13 @@
                                 <tr>
                                     <td class="ps-3 fw-bold text-secondary">{{ $tipe }}</td>
                                     <td class="text-center">
-                                        <input class="form-check-input border-success" type="checkbox" name="kategori[{{$tipe}}][]" value="Ekonomis" {{ in_array('Ekonomis', $currentCats) ? 'checked' : '' }}>
+                                        <input class="form-check-input border-success opsi-kategori" type="checkbox" name="kategori[{{$tipe}}][]" value="Ekonomis" {{ in_array('Ekonomis', $currentCats) ? 'checked' : '' }}>
                                     </td>
                                     <td class="text-center">
-                                        <input class="form-check-input border-primary" type="checkbox" name="kategori[{{$tipe}}][]" value="Menengah" {{ in_array('Menengah', $currentCats) ? 'checked' : '' }}>
+                                        <input class="form-check-input border-primary opsi-kategori" type="checkbox" name="kategori[{{$tipe}}][]" value="Menengah" {{ in_array('Menengah', $currentCats) ? 'checked' : '' }}>
                                     </td>
                                     <td class="text-center">
-                                        <input class="form-check-input border-warning" type="checkbox" name="kategori[{{$tipe}}][]" value="Premium" {{ in_array('Premium', $currentCats) ? 'checked' : '' }}>
+                                        <input class="form-check-input border-warning opsi-kategori" type="checkbox" name="kategori[{{$tipe}}][]" value="Premium" {{ in_array('Premium', $currentCats) ? 'checked' : '' }}>
                                     </td>
                                 </tr>
                                 @endforeach
@@ -312,6 +307,8 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+
+        // 1. NOTIFIKASI
         @if(session('success'))
             Swal.fire({
                 icon: 'success',
@@ -332,6 +329,7 @@
             });
         @endif
 
+        // 2. FORMAT RUPIAH
         const inputHarga = document.getElementById('inputHarga');
         if (inputHarga) {
             inputHarga.addEventListener('keyup', function(e) {
@@ -341,6 +339,7 @@
             });
         }
 
+        // 3. FITUR PENCARIAN & SORTIR
         const searchInput = document.getElementById('searchInput');
         const sortSelect = document.getElementById('sortSelect');
         const tableBody = document.getElementById('tableBody');
@@ -385,8 +384,26 @@
                 sortedRows.forEach(row => tableBody.appendChild(row));
             });
         }
+
+        // 4. LOGIKA PEMBATAS CEKLIS KATEGORI (Maksimal 1)
+        const semuaCeklisKategori = document.querySelectorAll('.opsi-kategori');
+
+        semuaCeklisKategori.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    const baris = this.closest('tr');
+                    baris.querySelectorAll('.opsi-kategori').forEach(checkboxLain => {
+                        if (checkboxLain !== this) {
+                            checkboxLain.checked = false;
+                        }
+                    });
+                }
+            });
+        });
+
     });
 
+    // 5. FUNGSI KONFIRMASI HAPUS
     function konfirmasiHapus(id) {
         Swal.fire({
             title: 'Yakin ingin menghapus?',

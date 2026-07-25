@@ -12,25 +12,25 @@
 <div class="container mt-n5 position-relative z-index-2 mb-5">
     <div class="card border-0 shadow-lg" style="border-radius: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px);">
         <div class="card-body p-4 p-md-5">
-            <form action="{{ route('rekomendasi.proses') }}" method="POST">
+            <form action="{{ route('rekomendasi.proses') }}" method="POST" id="formPencarian">
                 @csrf
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-3">
                         <label class="form-label fw-bold text-dark">Budget Maksimal</label>
                         <div class="input-group shadow-sm" style="border-radius: 12px; overflow: hidden;">
                             <span class="input-group-text bg-light border-0 fw-bold text-muted">Rp</span>
-                            <input type="number" name="rentang_harga" class="form-control bg-light border-0" placeholder="Cth: 300000" value="{{ $kriteriaUser['rentang_harga'] ?? old('rentang_harga') }}" required>
+                            @php
+                                $nilaiBudget = $kriteriaUser['rentang_harga'] ?? old('rentang_harga');
+                                $nilaiTampil = $nilaiBudget ? number_format($nilaiBudget, 0, '', '.') : '';
+                            @endphp
+                            <input type="text" id="inputHargaTampil" class="form-control bg-light border-0" placeholder="Cth: 300.000" value="{{ $nilaiTampil }}">
+                            <input type="hidden" name="rentang_harga" id="inputHargaAsli" value="{{ $nilaiBudget }}">
                         </div>
                     </div>
 
                     <div class="col-md-6 col-lg-3">
-                        <label class="form-label fw-bold text-dark">Kategori Kamar</label>
-                        <select name="kategori_kamar" class="form-select bg-light border-0 shadow-sm" style="border-radius: 12px;" required>
-                            <option value="">Pilih Kategori...</option>
-                            <option value="Ekonomis" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Ekonomis') ? 'selected' : '' }}>Ekonomis (Standard, Basic)</option>
-                            <option value="Menengah" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Menengah') ? 'selected' : '' }}>Menengah (Deluxe, Superior)</option>
-                            <option value="Premium" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Premium') ? 'selected' : '' }}>Premium (Suite, Exclusive)</option>
-                        </select>
+                        <label class="form-label fw-bold text-dark">Fasilitas</label>
+                        <input type="text" name="fasilitas" class="form-control bg-light border-0 shadow-sm" style="border-radius: 12px;" placeholder="Cth: WiFi, AC, TV" value="{{ $kriteriaUser['fasilitas'] ?? old('fasilitas') }}">
                     </div>
 
                     <div class="col-md-6 col-lg-3">
@@ -45,8 +45,13 @@
                     </div>
 
                     <div class="col-md-6 col-lg-3">
-                        <label class="form-label fw-bold text-dark">Fasilitas Ekstra</label>
-                        <input type="text" name="fasilitas" class="form-control bg-light border-0 shadow-sm" style="border-radius: 12px;" placeholder="Cth: WiFi, AC, TV" value="{{ $kriteriaUser['fasilitas'] ?? old('fasilitas') }}">
+                        <label class="form-label fw-bold text-dark">Kategori Kamar</label>
+                        <select name="kategori_kamar" class="form-select bg-light border-0 shadow-sm" style="border-radius: 12px;">
+                            <option value="">Pilih Kategori...</option>
+                            <option value="Ekonomis" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Ekonomis') ? 'selected' : '' }}>Ekonomis (Standard, Basic)</option>
+                            <option value="Menengah" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Menengah') ? 'selected' : '' }}>Menengah (Deluxe, Superior)</option>
+                            <option value="Premium" {{ (isset($kriteriaUser['kategori_kamar']) && $kriteriaUser['kategori_kamar'] == 'Premium') ? 'selected' : '' }}>Premium (Suite, Exclusive)</option>
+                        </select>
                     </div>
                 </div>
 
@@ -65,20 +70,32 @@
     @if(count($hasilRekomendasi) > 0)
         <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
-                <h3 class="fw-bold text-dark mb-0">Hasil Analisis KBF</h3>
-                <p class="text-muted mb-0">Ditemukan {{ count($hasilRekomendasi) }} penginapan yang sesuai dengan kriteria Anda.</p>
+                <h3 class="fw-bold text-dark mb-0">Hasil Analisis</h3>
             </div>
         </div>
 
         <div class="row g-4">
+            @php
+                $skorTertinggi = count($hasilRekomendasi) > 0 ? $hasilRekomendasi[0]['skor_akhir'] : 0;
+                $persentaseTertinggi = number_format($skorTertinggi * 100, 0);
+            @endphp
+
             @foreach($hasilRekomendasi as $index => $hotel)
+            @php
+                $persentaseSaatIni = number_format($hotel['skor_akhir'] * 100, 0);
+            @endphp
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100 border-0 shadow-sm" style="border-radius: 15px; overflow: hidden; transition: transform 0.2s ease;">
                     <div class="position-relative">
-                        <img src="{{ asset('images/' . $hotel['foto']) }}" class="card-img-top" alt="{{ $hotel['nama_penginapan'] }}" style="height: 220px; object-fit: cover;" onerror="this.src='https://source.unsplash.com/800x600/?hotel,room,interior'">
+                        <img src="{{ asset('images/' . ($hotel['foto'] ?? 'default-hotel.jpg')) }}" class="card-img-top" alt="{{ $hotel['nama_penginapan'] }}" style="height: 220px; object-fit: cover;" onerror="this.onerror=null; this.src='{{ asset('images/default-hotel.jpg') }}';">
+
                         <div class="position-absolute top-0 end-0 m-3">
-                            <span class="badge {{ $index == 0 ? 'bg-warning text-dark' : 'bg-primary' }} rounded-pill px-3 py-2 shadow border border-white" style="font-size: 0.9rem;">
-                                @if($index == 0) <i class="bi bi-trophy-fill me-1"></i> Rekomendasi Teratas @else Skor: {{ number_format($hotel['skor_akhir'] * 100, 0) }}% @endif
+                            <span class="badge {{ $persentaseSaatIni == $persentaseTertinggi ? 'bg-warning text-dark' : 'bg-primary' }} rounded-pill px-3 py-2 shadow border border-white" style="font-size: 0.9rem;">
+                                @if($persentaseSaatIni == $persentaseTertinggi)
+                                    <i class="bi bi-trophy-fill me-1"></i> Rekomendasi Teratas
+                                @else
+                                    Skor: {{ $persentaseSaatIni }}%
+                                @endif
                             </span>
                         </div>
                     </div>
@@ -92,6 +109,19 @@
                         <span class="badge bg-light text-secondary border mb-3">{{ $hotel['kategori_kamar'] }} - {{ $hotel['tipe_kamar'] }}</span>
                         <h4 class="fw-bold text-primary mb-3">Rp {{ number_format($hotel['harga'], 0, ',', '.') }}<span class="fs-6 text-muted fw-normal">/malam</span></h4>
                         <p class="small text-muted mb-1"><i class="bi bi-check2-circle text-success me-1"></i> {{ $hotel['fasilitas'] }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-top border-light p-4 pt-3">
+                        @php
+                            $teksAnalisis = "Rincian Skor untuk " . $hotel['nama_penginapan'] . ":\\n\\n";
+                            $teksAnalisis .= "Harga: " . number_format($hotel['detail_skor']['harga'] ?? 0, 0) . "%\\n";
+                            $teksAnalisis .= "Fasilitas: " . number_format($hotel['detail_skor']['fasilitas'] ?? 0, 0) . "%\\n";
+                            $teksAnalisis .= "Rating: " . number_format($hotel['detail_skor']['rating'] ?? 0, 0) . "%\\n";
+                            $teksAnalisis .= "Kategori: " . number_format($hotel['detail_skor']['kategori'] ?? 0, 0) . "%\\n\\n";
+                            $teksAnalisis .= "Total Kecocokan: " . $persentaseSaatIni . "%";
+                        @endphp
+                        <button type="button" class="btn btn-light text-primary w-100 rounded-pill py-2 mb-2 fw-bold" onclick="alert('{{ $teksAnalisis }}')">
+                            <i class="bi bi-pie-chart-fill me-2"></i> Analisis Kecocokan
+                        </button>
                     </div>
                 </div>
             </div>
@@ -108,9 +138,62 @@
         </div>
     @endif
 </div>
+@endif
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('hasilPencarian').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const hasilPencarian = document.getElementById('hasilPencarian');
+        if (hasilPencarian) {
+            hasilPencarian.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        const inputTampil = document.getElementById('inputHargaTampil');
+        const inputAsli = document.getElementById('inputHargaAsli');
+
+        if (inputTampil && inputAsli) {
+            inputTampil.addEventListener('input', function(e) {
+                let angkaMurni = this.value.replace(/[^0-9]/g, '');
+                inputAsli.value = angkaMurni;
+                this.value = angkaMurni !== '' ? new Intl.NumberFormat('id-ID').format(angkaMurni) : '';
+            });
+        }
+
+        const form = document.getElementById('formPencarian');
+        if (form) {
+            form.addEventListener('submit', function(event) {
+                const harga = inputAsli ? inputAsli.value.trim() : '';
+                const kategori = document.querySelector('select[name="kategori_kamar"]').value;
+                const rating = document.querySelector('select[name="rating_min"]').value;
+                const fasilitas = document.querySelector('input[name="fasilitas"]').value.trim();
+
+                if (!harga && !kategori && (!rating || rating === "0") && !fasilitas) {
+                    event.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Tunggu Dulu!',
+                        text: 'Silakan isi minimal 1 kriteria pencarian (Budget, Fasilitas, Rating, atau Kategori) agar sistem bisa mencarikan penginapan untuk Anda.',
+                        confirmButtonColor: '#0d6efd',
+                        confirmButtonText: 'Baik, Mengerti',
+                        customClass: { popup: 'rounded-4 shadow-lg border-0' }
+                    });
+                }
+            });
+        }
+    });
+</script>
+
+@if(session('error_kriteria'))
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Tunggu Dulu!',
+            text: "{{ session('error_kriteria') }}",
+            confirmButtonColor: '#0d6efd',
+            confirmButtonText: 'Baik, Mengerti',
+            customClass: { popup: 'rounded-4 shadow-lg border-0' }
+        });
     });
 </script>
 @endif

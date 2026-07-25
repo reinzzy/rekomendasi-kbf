@@ -38,10 +38,6 @@
                 <a class="nav-link {{ request()->is('admin/kriteria*') ? 'active' : '' }}" href="/admin/kriteria">
                     <i class="bi bi-ui-checks-grid me-3"></i> Kriteria KBF
                 </a>
-
-                <a class="nav-link {{ request()->is('admin/histori*') ? 'active' : '' }}" href="/admin/histori">
-                    <i class="bi bi-clock-history me-3"></i> Histori Pengguna
-                </a>
             @endif
 
             <div class="px-4 small text-muted text-uppercase fw-bold mt-4 mb-2" style="font-size: 0.7rem; letter-spacing: 1px;">Aksi</div>

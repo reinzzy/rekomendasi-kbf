@@ -25,6 +25,7 @@ Route::get('/dashboard', function () {
 // Fitur Rekomendasi KBF (Bebas Akses untuk Publik)
 Route::get('/rekomendasi', [RekomendasiController::class, 'index'])->name('rekomendasi.index');
 Route::post('/rekomendasi', [RekomendasiController::class, 'proses'])->name('rekomendasi.proses');
+Route::get('/katalog-penginapan', [App\Http\Controllers\RekomendasiController::class, 'katalogPublik'])->name('penginapan.publik');
 
 
 /*
@@ -61,14 +62,14 @@ Route::middleware('auth')->group(function () {
         Route::put('/kriteria/{id}', [AdminController::class, 'updateKriteria'])->name('kriteria.update');
         Route::delete('/kriteria/{id}', [AdminController::class, 'destroyKriteria'])->name('kriteria.destroy');
 
-        // Halaman Histori Pencarian Admin
-        Route::get('/histori', [AdminController::class, 'histori'])->name('histori');
-
         // Halaman Import Data Penginapan dari Excel
         Route::post('/penginapan/import', [AdminController::class, 'importPenginapan'])->name('penginapan.import');
         Route::post('/penginapan/kategori', [AdminController::class, 'updateKategori'])->name('penginapan.kategori');
         Route::put('/penginapan/{id}', [App\Http\Controllers\AdminController::class, 'updatePenginapan'])->name('penginapan.update');
         Route::delete('/penginapan/{id}', [App\Http\Controllers\AdminController::class, 'destroyPenginapan'])->name('penginapan.destroy');
+
+        // Halaman Export Data Penginapan ke Excel
+        Route::get('/penginapan/export', [App\Http\Controllers\AdminController::class, 'exportExcel'])->name('penginapan.export');
     });
 
     // 3. AREA PROFILE EDIT (Breeze)

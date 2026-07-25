@@ -6,12 +6,16 @@
 
         <div class="d-flex align-items-center gap-2 gap-md-4">
 
-            <a href="{{ route('rekomendasi.index') }}" class="nav-link-premium {{ Request::is('rekomendasi') ? 'active' : '' }} fw-bold me-md-2">
+            <a href="{{ route('rekomendasi.index') }}" class="nav-link-premium {{ Request::is('rekomendasi') ? 'active' : '' }} fw-bold">
                 <i class="bi bi-search me-1"></i> Cari Penginapan
             </a>
 
+            <a href="{{ route('penginapan.publik') }}" class="nav-link-premium {{ Request::routeIs('penginapan.publik') ? 'active' : '' }} fw-bold">
+                <i class="bi bi-building me-1"></i> Data Penginapan
+            </a>
+
             @auth
-                <div class="d-none d-md-flex align-items-center gap-4 me-2">
+                <div class="d-none d-md-flex align-items-center">
                     <a href="{{ route('dashboard') }}" class="nav-link-premium {{ Request::is('dashboard') ? 'active' : '' }}">Dashboard</a>
                 </div>
 

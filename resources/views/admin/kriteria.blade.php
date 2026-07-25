@@ -15,7 +15,6 @@
                         <thead class="table-light" style="background-color: #f8f9fa;">
                             <tr>
                                 <th class="ps-4 py-3 text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Kriteria</th>
-                                <th class="py-3 text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Tipe Atribut</th>
                                 <th class="py-3 text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Bobot Ideal</th>
                                 <th class="pe-4 py-3 text-center text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Aksi</th>
                             </tr>
@@ -24,11 +23,6 @@
                             @foreach($kriterias as $k)
                             <tr style="transition: all 0.2s ease;">
                                 <td class="ps-4 py-3 fw-bold text-dark">{{ $k->nama_kriteria }}</td>
-                                <td class="py-3">
-                                    <span class="badge rounded-pill {{ ($k->tipe ?? 'benefit') == 'benefit' ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle' }} px-3 py-2" style="font-weight: 600;">
-                                        {{ ucfirst($k->tipe ?? 'benefit') }}
-                                    </span>
-                                </td>
                                 <td class="py-3">
                                     <div class="d-flex align-items-center">
                                         <span class="fw-bold fs-5 me-2 text-dark">{{ $k->bobot }}</span>
@@ -47,7 +41,9 @@
                 </div>
             </div>
         </div>
-    </div> <div class="col-md-4">
+    </div>
+
+    <div class="col-md-4">
         @php
             $totalBobot = $kriterias->sum('bobot');
             $isIdeal = $totalBobot == 100;
@@ -72,7 +68,10 @@
                 </div>
             </div>
         </div>
-    </div> </div> @foreach($kriterias as $k)
+    </div>
+</div>
+
+@foreach($kriterias as $k)
 <div class="modal fade" id="modalEditKriteria{{ $k->id }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
@@ -87,9 +86,6 @@
                     <div class="alert alert-light border shadow-sm mb-4">
                         <small class="text-muted d-block mb-1">Nama Kriteria:</small>
                         <span class="fw-bold text-dark">{{ $k->nama_kriteria }}</span>
-                        <hr class="my-2">
-                        <small class="text-muted d-block mb-1">Tipe Atribut:</small>
-                        <span class="fw-bold text-dark">{{ ucfirst($k->tipe) }}</span>
                     </div>
 
                     <div class="mb-4">
@@ -117,7 +113,6 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         @if(session('success'))
-            // Sesuaikan dengan fungsi alert/toast yang Anda gunakan
             window.showSuccess("{{ session('success') }}");
         @endif
 

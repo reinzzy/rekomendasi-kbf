@@ -8,6 +8,7 @@ use App\Models\Kriteria;
 use App\Models\Rekomendasi;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\PenginapanImport;
+use App\Exports\PenginapanExport;
 
 class AdminController extends Controller
 {
@@ -70,11 +71,6 @@ class AdminController extends Controller
         return back()->with('success', 'Bobot Kriteria berhasil diperbarui!');
     }
 
-    public function histori() {
-        $histories = Rekomendasi::with('user', 'penginapan')->get();
-        return view('admin.histori', compact('histories'));
-    }
-
     public function importPenginapan(Request $request)
     {
         $request->validate([
@@ -133,5 +129,10 @@ class AdminController extends Controller
         $penginapan->delete();
 
         return redirect()->back()->with('success', 'Data penginapan berhasil dihapus!');
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(new PenginapanExport, 'Data_Penginapan_KBF_' . date('Y-m-d') . '.xlsx');
     }
 }

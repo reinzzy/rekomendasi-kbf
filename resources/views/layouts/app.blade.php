@@ -55,7 +55,7 @@
             duration: 800,
             once: true,
             mirror: true,
-            offset: 100
+            offset: 20
         });
     </script>
 
